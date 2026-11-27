@@ -14,7 +14,6 @@ function Linemode:size_and_mtime()
 	return string.format("%s %s", size and ya.readable_size(size) or "", time)
 end
 
-require("recycle-bin"):setup()
 require("starship"):setup()
 th.git = th.git or {}
 th.git.modified_sign = "" -- Archivos modificados

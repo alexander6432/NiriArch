@@ -147,8 +147,9 @@ keymap = [
   { on = [ "g", "I" ], run = "cd ~/Imágenes",       desc = "Saltar de Forma Interactiva" },
 	{ on = [ "g", "v" ], run = "cd ~/Documentos/Dev", desc = "Ir al Directorio Dev" },
 	{ on = [ "g", "V" ], run = "cd ~/Vídeos",         desc = "Ir al Directorio Dev" },
+  { on = [ "g", "p" ], run = "plugin trash",        desc = "Abrir Papelera" },
 
-  { on = "F", run = "follow",           desc = "Seguir el Enlace Simbólico Seleccionado" },
+  { on = "F", run = "follow", desc = "Seguir el Enlace Simbólico Seleccionado" },
 
 	# Tabs
 	{ on = [ "t", "t", ], run = "tab_create --current", desc = "Crear una Pestaña con la misma Ruta" },
@@ -175,14 +176,6 @@ keymap = [
 
 	# Help
 	{ on = "<F1>", run = "help", desc = "Abrir Ayuda" },
-]
-
-prepend_keymap = [
-{ on = ["<C-p>","a"], run = "plugin recycle-bin -- open",      desc = "Abrir Papelera" },
-{ on = ["<C-p>","v"], run = "plugin recycle-bin -- empty",     desc = "Vaciar Papelera" },
-{ on = ["<C-p>","d"], run = "plugin recycle-bin -- emptyDays", desc = "Vaciar Papelera por Días" },
-{ on = ["<C-p>","e"], run = "plugin recycle-bin -- delete",    desc = "Eliminar de la Papelera" },
-{ on = ["<C-p>","r"], run = "plugin recycle-bin -- restore",   desc = "Restaurar desde la Papelera" },
 ]
 
 [tasks]
