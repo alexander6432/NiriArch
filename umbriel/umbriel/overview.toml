@@ -6,16 +6,18 @@
 # Spread: https://docs.noctalia.dev/umbriel/spread-overview/
 # Animation: https://docs.noctalia.dev/umbriel/animation/
 #
-# [overview]
-# titles = true # Window title along the bottom of each card.
-# close_buttons = true # Close button on each card.
-#
+[overview]
+zoom = 0.5
+titles = true                                          # Window title along the bottom of each card.
+close_buttons = true                                   # Close button on each card.
+shortcut_keys = "1234567890abcdefghijklmnopqrstuvwxyz"
+
 # Optional window overview preferences. all_outputs = true gathers windows on
 # the invoking screen; false keeps each monitor's windows on their own screen.
-# [overview.spread]
-# all_workspaces = true
-# all_outputs = true
-# workspace_strip = true # Live workspace miniatures: click to switch, drop a card to move it.
+[overview.spread]
+all_workspaces = true
+all_outputs = true
+workspace_strip = true # Live workspace miniatures: click to switch, drop a card to move it.
 #
 [hot_corners.top_left]
 enabled = true

@@ -18,13 +18,32 @@ extent_presets = [0.25, 0.5, 0.75]
 # What each drop zone does with a window dropped on it: "region" puts it in the zone's
 # half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
 # The keys are the region names window-set-region uses.
-# [layout.stacking.drop_zone_actions]
-# top = "maximize"
+[layout.stacking.drop_zone_actions]
+left = "region"
+right = "region"
+top = "maximize"
+bottom = "region"
+top_left = "region"
+top_right = "region"
+bottom_left = "region"
+bottom_right = "region"
 
 [layout.scrolling]
 default_extent_fraction = 0.6
+center_focused = "never"      # "always", "on_overflow", or "never"
 # Center the window picked in the overview, as column-center would.
-# center_on_overview_select = true
+center_on_overview_select = true
+scroll_step = 100
+
+[layout.dwindle]
+preserve_split = false
+new_toward_cursor = true
+
+[layout.master]
+position = "left"            # "left", "right", "top", or "bottom"
+default_width_fraction = 0.6
+new_on_top = true
+new_becomes_master = true
 
 # A tab group shows one window at a time below a bar of titles, and stacks and
 # resizes like any row of its column. Mod+W tabs the focused window with the
