@@ -1,0 +1,148 @@
+# ==============================================================================
+# Keybinds
+# Defining this table replaces the built-in bind set, so every active bind that
+# should remain available is listed here.
+# Syntax: https://docs.noctalia.dev/umbriel/keybinds/
+# Actions: https://docs.noctalia.dev/umbriel/actions/
+[keybinds]
+
+# Workspaces
+# Default binds use positional `--index` slots on the current output (for dynamic workspaces).
+# For global named workspaces (e.g. `workspaces = ["1", "2"]` or `[[workspace]]`), drop `--index`:
+#   "Mod+1" = "workspace-switch 1"            # jump to named workspace "1" on whichever output holds it
+#   "Mod+1" = "workspace-switch 1 --create"   # or create "1" on demand if not declared
+#   "Mod+Ctrl+1" = "workspace-switch 1 --pull" # move "1" onto this output, wherever it is
+# Move the whole workspace, retaining its name, layout, and windows.
+# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
+# Return a moved workspace (or all moved workspaces) to its home output.
+# "Mod+Ctrl+H" = "workspace-return-home"
+# "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
+# Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
+# "Mod+Ctrl+3" = "workspace-swap --index 3"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Comma" = "workspace-previous"
+"Mod+Period" = "workspace-next"
+
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+"Mod+Shift+Comma" = "window-move-to-workspace-previous"
+"Mod+Shift+Period" = "window-move-to-workspace-next"
+
+# Scratchpad
+"Mod+0" = "scratchpad-toggle"
+"Mod+Apostrophe" = { action = "window-toggle-scratchpad", repeat = false }
+"Mod+Exclamdown" = { action = "scratchpad-window-show-next", repeat = false }
+"Mod+Shift+Exclamdown" = { action = "scratchpad-window-show-previous", repeat = false }
+# "Mod+Tab" = "scratchpad-focus-next"
+
+# Focus and movement
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"mod+shift+left" = "window-move-left"
+"mod+shift+down" = "window-move-down"
+"mod+shift+up" = "window-move-up"
+"mod+shift+right" = "window-move-right"
+
+"Mod+A" = "column-move-left"
+"Mod+S" = "column-move-right"
+
+# Window state and layout
+"Mod+F" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+F" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+C" = { action = "window-center", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+M" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Alt+M" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.05"
+"Mod+Plus" = "window-modify-primary-extent +0.05"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.05"
+"Mod+Shift+Plus" = "window-modify-secondary-extent +0.05"
+
+"mod+Ctrl+left" = "column-move-left"
+"mod+Ctrl+down" = "window-move-down"
+"mod+Ctrl+up" = "window-move-up"
+"mod+Ctrl+right" = "column-move-right"
+
+# Needs layout.mode = "dwindle".
+# "Mod+Alt+T" = "layout-toggle-split"
+"Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Tab" = "column-focus-tab-next"
+"Mod+Shift+Tab" = "column-focus-tab-previous"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+# Magnify the output under the pointer, following it.
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+Escape" = { action = "overview-toggle", repeat = false }
+# Optional live window overview, independent of the workspace overview.
+"Mod+Shift+Escape" = { action = "overview-toggle spread", repeat = false }
+"Mod+F2" = { action = "workspace-set-layout toggle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Ctrl+Escape" = "session-quit"
+"Mod+F1" = { action = "cheatsheet-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+F12" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Applications and session
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn google-chrome-stable", repeat = false }
+"Mod+shift+B" = { action = "spawn Firefox", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Shift+L" = "spawn noctalia msg session-lock"
+"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
+"Mod+Shift+N" = "spawn noctalia msg notification-clear-history"
+"Mod+Shift+C" = "spawn noctalia msg panel-toggle control-center"
+"Mod+Ctrl+C" = "spawn noctalia msg panel-toggle control-center calendar"
+"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
+"Mod+Shift+W" = "spawn noctalia msg wallpaper-random"
+"Mod+Ctrl+W" = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser"
+"Mod+Z" = "spawn noctalia msg caffeine-toggle"
+"Mod+Shift+Z" = "spawn noctalia msg panel-toggle clipboard"
+"Mod+X" = "spawn noctalia msg bar-toggle"
+"Mod+Shift+X" = "spawn noctalia msg settings-toggle"
+
+
+# Media, volume and brightness keys from any input device, routed through the
+# Noctalia shell so its OSDs show. Safe while the session is locked.
+# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
