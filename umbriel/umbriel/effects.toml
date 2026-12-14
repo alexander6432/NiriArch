@@ -5,8 +5,33 @@
 # package prefix), then select it by name.
 # https://docs.noctalia.dev/umbriel/effects/
 #
-# [include]
-# files = ["/usr/share/umbriel/effects/border/pulse/effect.toml"]
+[include]
+files = [
+  "/usr/share/umbriel/effects/animation/reveal/effect.toml",
+  "/usr/share/umbriel/effects/animation/squash/effect.toml",
+  "/usr/share/umbriel/effects/animation/workspace_wipe/effect.toml",
+  "/usr/share/umbriel/effects/border/pulse/effect.toml",
+  "/usr/share/umbriel/effects/border/audio/effect.toml",
+  "/usr/share/umbriel/effects/cursor/glow/effect.toml",
+  "/usr/share/umbriel/effects/cursor/trail/effect.toml",
+  "/usr/share/umbriel/effects/cursor/trail-path/effect.toml",
+  "/usr/share/umbriel/effects/screen/vignette/effect.toml",
+  "/usr/share/umbriel/effects/window/scanlines/effect.toml",
+]
+
+[animation.windows_in]
+duration_ms = 1000
+curve = "easeout"
+effect = "squash"
+
+[animation.windows_out]
+duration_ms = 250
+curve = "easeout"
+effect = "reveal"
+
+[animation.windows_move]
+effect = "squash"
+
 # For a cursor tail, include /usr/share/umbriel/effects/cursor/trail/effect.toml
 # and set cursor = "trail" in [effects].
 # For audio-reactive borders, include /usr/share/umbriel/effects/border/audio/effect.toml

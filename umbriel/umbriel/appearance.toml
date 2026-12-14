@@ -2,9 +2,26 @@
 # Appearance
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
-#
+# Thicker borders and rounder corners
+[appearance]
+border_width = 3
+corner_radius = 12
+drag_opacity = 0.5
+opaque_fullscreen = true
+
 [appearance.blur]
-radius = 4
+enabled = true
+client_requests = false
+optimized = false
+passes = 3
+radius = 3
+saturation = 0.8
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 4
+offset_y = 4
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
