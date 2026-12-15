@@ -20,7 +20,7 @@ files = [
 ]
 
 [animation.windows_in]
-duration_ms = 1000
+duration_ms = 500
 curve = "easeout"
 effect = "squash"
 
@@ -29,8 +29,8 @@ duration_ms = 250
 curve = "easeout"
 effect = "reveal"
 
-[animation.windows_move]
-effect = "squash"
+# [animation.windows_move]
+# effect = "squash"
 
 # For a cursor tail, include /usr/share/umbriel/effects/cursor/trail/effect.toml
 # and set cursor = "trail" in [effects].

@@ -60,13 +60,16 @@
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
 
-"mod+shift+left" = "window-move-left"
-"mod+shift+down" = "window-move-down"
-"mod+shift+up" = "window-move-up"
-"mod+shift+right" = "window-move-right"
+"mod+Shift+left" = "window-move-left"
+"mod+Shift+down" = "window-move-down"
+"mod+Shift+up" = "window-move-up"
+"mod+Shift+right" = "window-move-right"
 
-"Mod+A" = "column-move-left"
-"Mod+S" = "column-move-right"
+"mod+Shift+A" = "column-move-left"
+"mod+Shift+S" = "column-move-right"
+"Mod+A" = "column-focus-first"
+"Mod+S" = "column-focus-last"
+
 
 # Window state and layout
 "Mod+F" = { action = "window-toggle-floating", repeat = false }
@@ -81,55 +84,56 @@
 
 "Mod+R" = "window-cycle-primary-extent"
 "Mod+Shift+R" = "window-cycle-primary-extent-back"
+
 "Mod+Minus" = "window-modify-primary-extent -0.05"
 "Mod+Plus" = "window-modify-primary-extent +0.05"
 "Mod+Shift+Minus" = "window-modify-secondary-extent -0.05"
 "Mod+Shift+Plus" = "window-modify-secondary-extent +0.05"
 
-"mod+Ctrl+left" = "column-move-left"
-"mod+Ctrl+down" = "window-move-down"
-"mod+Ctrl+up" = "window-move-up"
-"mod+Ctrl+right" = "column-move-right"
+"Mod+WheelLeft" = "window-modify-primary-extent -0.01"
+"Mod+WheelRight" = "window-modify-primary-extent +0.01"
+"Mod+WheelDown" = "window-modify-secondary-extent -0.01"
+"Mod+WheelUp" = "window-modify-secondary-extent +0.01"
 
 # Needs layout.mode = "dwindle".
-# "Mod+Alt+T" = "layout-toggle-split"
+"Mod+D" = "layout-toggle-split"
+
 "Mod+T" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+Tab" = "column-focus-tab-next"
 "Mod+Shift+Tab" = "column-focus-tab-previous"
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
+
 # Magnify the output under the pointer, following it.
-"Mod+Ctrl+WheelUp" = "zoom-in"
-"Mod+Ctrl+WheelDown" = "zoom-out"
-"Mod+Escape" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+WheelUp" = "zoom-in"
+"Mod+Shift+WheelDown" = "zoom-out"
+"Mod+O" = { action = "overview-toggle", repeat = false }
 # Optional live window overview, independent of the workspace overview.
-"Mod+Shift+Escape" = { action = "overview-toggle spread", repeat = false }
-"Mod+F2" = { action = "workspace-set-layout toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
+"Mod+L" = { action = "workspace-set-layout toggle", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Ctrl+Escape" = "session-quit"
+"Mod+Shift+Escape" = { action = "session-quit", repeat = false }
 "Mod+F1" = { action = "cheatsheet-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Shift+F12" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Applications and session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+B" = { action = "spawn google-chrome-stable", repeat = false }
-"Mod+shift+B" = { action = "spawn Firefox", repeat = false }
+"Mod+Shift+B" = { action = "spawn firefox", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 
-"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Shift+L" = "spawn noctalia msg session-lock"
-"Mod+N" = "spawn noctalia msg panel-toggle control-center notifications"
-"Mod+Shift+N" = "spawn noctalia msg notification-clear-history"
-"Mod+Shift+C" = "spawn noctalia msg panel-toggle control-center"
-"Mod+Ctrl+C" = "spawn noctalia msg panel-toggle control-center calendar"
-"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
-"Mod+Shift+W" = "spawn noctalia msg wallpaper-random"
-"Mod+Ctrl+W" = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser"
-"Mod+Z" = "spawn noctalia msg caffeine-toggle"
-"Mod+Shift+Z" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+X" = "spawn noctalia msg bar-toggle"
-"Mod+Shift+X" = "spawn noctalia msg settings-toggle"
-
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+L" = { action = "spawn noctalia msg session-lock", repeat = false }
+"Mod+N" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Mod+Shift+N" = { action = "spawn noctalia msg notification-clear-history", repeat = false }
+"Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Ctrl+C" = { action = "spawn noctalia msg panel-toggle control-center calendar", repeat = false }
+"Mod+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg wallpaper-random", repeat = false }
+"Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
+"Mod+Z" = { action = "spawn noctalia msg caffeine-toggle", repeat = false }
+"Mod+Shift+Z" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg bar-toggle", repeat = false }
+"Mod+Shift+X" = { action = "spawn noctalia msg settings-toggle", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
@@ -146,3 +150,7 @@
 
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+"Print" = { action = "spawn noctalia msg screenshot-window --filename-pattern Ventana_%Y-%m-%d_%H-%M-%S --no-append-mode-suffix", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen --filename-pattern Pantalla_%Y-%m-%d_%H-%M-%S --no-append-mode-suffix", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-annotate --filename-pattern Región_%Y-%m-%d_%H-%M-%S --no-append-mode-suffix", repeat = false }
