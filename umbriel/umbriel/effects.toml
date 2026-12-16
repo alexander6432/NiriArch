@@ -19,6 +19,16 @@ files = [
   "/usr/share/umbriel/effects/window/scanlines/effect.toml",
 ]
 
+[include.optional]
+files = [
+  "~/.config/umbriel/community-umbriel-shaders/border/fairy-lights/effect.toml",
+  "~/.config/umbriel/community-umbriel-shaders/cursor/starlight/effect.toml",
+]
+
+[effects]
+border = "christmas.fairy-lights"
+# cursor = "cursor.starlight"
+
 [animation.windows_in]
 duration_ms = 500
 curve = "easeout"
