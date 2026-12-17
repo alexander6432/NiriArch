@@ -46,6 +46,22 @@ button_glyph = "always" # X, square, and underscore symbols: "always", "hover" (
 # button_glyph_stroke = -1 # Symbol stroke in logical pixels, 0.5 to 16; -1 is one twelfth of the button.
 # button_background = true # Show colored backgrounds behind the symbols.
 
+[appearance.tab_bar]
+style = "titles"
+position = "top"
+height = 20
+font = "sans 10"
+padding = 8
+tab_gap = 8
+gap = 8
+corner_radius = 8
+title_format = "{title}"
+title_align = "center"
+visible = true
+hide_when_single = false
+max_tabs = 0
+overflow = "scroll"
+
 # Optional button palette. Glyph colors also apply when button backgrounds are off.
 # [colors.title_bar]
 # close = "#FF6B6BFF"

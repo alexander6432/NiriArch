@@ -3,9 +3,9 @@
 # Enable NumLock for the first physical keyboard; later devices inherit current locks.
 # https://docs.noctalia.dev/umbriel/input/
 #
-# [input]
+[input]
 # x11_input_allow = false # true lets any X11 app control the desktop without a prompt
-# tiled_edge_resize = false # true resizes tiled windows by dragging their edges
+tiled_edge_resize = true # true resizes tiled windows by dragging their edges
 #
 [input.keyboard]
 numlock_toggle = false
@@ -19,8 +19,12 @@ hover_raises = true              # Hover focuses only; clicks and keybinds raise
 hover_raise_delay_ms = 500       # Focus immediately, raise after staying over a window for 500 ms.
 refocus_raises = true            # Refocused windows (workspace/output switches, unfocusing layers, etc) only focus and do not raise the window.
 
+[input.cursor]
+follows_focus = true
+warp_on_open = true
+hide_timeout_ms = 5000
+
 # Confine touch input to one display.
-#
 [input.touch]
 enabled = true
 # map_to_output = "eDP-1"

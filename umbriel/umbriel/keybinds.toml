@@ -48,10 +48,8 @@
 "Mod+Shift+Period" = "window-move-to-workspace-next"
 
 # Scratchpad
-"Mod+0" = "scratchpad-toggle"
-"Mod+Apostrophe" = { action = "window-toggle-scratchpad", repeat = false }
-"Mod+Exclamdown" = { action = "scratchpad-window-show-next", repeat = false }
-"Mod+Shift+Exclamdown" = { action = "scratchpad-window-show-previous", repeat = false }
+"Mod+0" = "scratchpad-toggle defecto"
+"Mod+Apostrophe" = { action = "window-toggle-scratchpad defecto", repeat = false }
 # "Mod+Tab" = "scratchpad-focus-next"
 
 # Focus and movement

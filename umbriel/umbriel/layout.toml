@@ -15,7 +15,7 @@ gap = 16
 # client_maximize = "column"
 
 [layout.stacking]
-# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
+drop_zones = true # Disable edge and corner drop zones when dragging in the stacking layout.
 # What each drop zone does with a window dropped on it: "region" puts it in the zone's
 # half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
 # The keys are the region names window-set-region uses.
