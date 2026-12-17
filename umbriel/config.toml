@@ -18,7 +18,7 @@ files = [
   "~/.config/umbriel/umbriel/effects.toml",
   "~/.config/umbriel/umbriel/general.toml",
   "~/.config/umbriel/umbriel/input.toml",
-  "~/.config/umbriel/umbriel/keybindings.toml",
+  "~/.config/umbriel/umbriel/keybinds.toml",
   "~/.config/umbriel/umbriel/layer_rules.toml",
   "~/.config/umbriel/umbriel/layout.toml",
   "~/.config/umbriel/umbriel/lid_events.toml",
@@ -38,4 +38,3 @@ files = ["noctalia.toml"]
 # [global_shortcuts."org.example.App"]
 # "push-to-talk" = "Mod+Shift+M"
 # "toggle-overlay" = ""
-
