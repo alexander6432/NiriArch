@@ -29,8 +29,8 @@ environment {
     // // Intel VA-API (Ivy Bridge — driver legacy)
     // LIBVA_DRIVER_NAME "i965"
 
-    EDITOR "nvim"
-    VISUAL "nvim"
+    EDITOR "helix"
+    VISUAL "helix"
     BROWSER "google-chrome-stable"
     TERMINAL "kitty"
 
