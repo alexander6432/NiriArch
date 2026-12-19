@@ -1,6 +1,7 @@
 [language-server.vuels]
 command = "vue-language-server"
 args = ["--stdio"]
+timeout = 120
 
 [language-server.vuels.config.typescript]
 tsdk = "/usr/lib/node_modules/typescript/lib"
@@ -8,6 +9,7 @@ tsdk = "/usr/lib/node_modules/typescript/lib"
 [language-server.vue-ts]
 command = "typescript-language-server"
 args = ["--stdio"]
+timeout = 120
 
 [language-server.vue-ts.config]
 plugins = [
