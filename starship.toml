@@ -36,8 +36,8 @@ Manjaro = ""
 Ubuntu = "󰕈"
 
 [sudo]
-format = "[$symbol]($style)"
-symbol = "󰪋 "
+format = "[$symbol]($style) "
+symbol = "󰪋"
 disabled = false
 
 [username]
@@ -98,7 +98,7 @@ format = "([+$added]($added_style) )([-$deleted]($deleted_style) ) "
 disabled = true
 
 [git_status]
-format = '([\[$all_status$ahead_behind\]]($style) ) '
+format = "([$all_status$ahead_behind]($style) )"
 conflicted = "=${count} "
 ahead = "⇡${count} "
 behind = "⇣${count} "
