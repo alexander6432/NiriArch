@@ -56,6 +56,11 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+[[window_rule]]
+match.app_id = "^dev.noctalia.luciole-chooser$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
 # match.app_id = "^steam_app_.*$"
@@ -101,24 +106,6 @@ default_pinned = true
 # match.output = "AU Optronics"
 # default_scrolling_extent = 1
 
-# Named scratchpads can launch an application when toggled while empty.
-[[scratchpad]]
-name = "defecto"
-# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
-layout.mode = "scrolling"
-layout.struts = { left = 100, right = 100, top = 100, bottom = 100 }
-# spawn_when_empty = "spotify"
-# Hide the scratchpad when its last window closes, so the next toggle relaunches.
-hide_when_empty = true
-# Preserve each window's current size proportions when moving between monitors.
-proportional_size = true
-# A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
-# modal = false
-# A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
-# sticky = true
-# Applications launched while the scratchpad is shown join it. Turn this off to open them on the workspace under it.
-capture_launches = false
-
 # [[window_rule]]
 # match.app_id = "^spotify$"
 # default_scratchpad = "music"
@@ -151,3 +138,21 @@ capture_launches = false
 # border_width = 0
 # corner_radius = 0
 # shadow = false
+
+# Named scratchpads can launch an application when toggled while empty.
+[[scratchpad]]
+name = "defecto"
+# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
+layout.mode = "scrolling"
+layout.struts = { left = 100, right = 100, top = 100, bottom = 100 }
+# spawn_when_empty = "spotify"
+# Hide the scratchpad when its last window closes, so the next toggle relaunches.
+hide_when_empty = true
+# Preserve each window's current size proportions when moving between monitors.
+proportional_size = true
+# A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
+# modal = false
+# A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
+# sticky = true
+# Applications launched while the scratchpad is shown join it. Turn this off to open them on the workspace under it.
+capture_launches = false

@@ -1,27 +1,24 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](red)\
 $os\
+$sudo\
 $username\
 $hostname\
-[](bg:yellow fg:red)\
 $directory\
-[](bg:green fg:yellow)\
+$container\
 $git_branch\
+$git_commit\
 $git_state\
+$git_metrics\
 $git_status\
-[](fg:green bg:blue)\
+$bun\
+$golang\
 $lua\
 $nodejs\
 $python\
-[](fg:blue bg:cyan)\
-$container\
-[](fg:cyan bg:purple)\
 $battery\
-[](fg:purple bg:bright-black)\
 $time\
-[ ](fg:bright-black)\
 $cmd_duration\
 $line_break\
 $status\
@@ -29,9 +26,8 @@ $shell\
 $character"""
 
 [os]
+format = "[$symbol]($style)"
 disabled = false
-style = "bg:red fg:black"
-format = '[$symbol]($style)'
 
 [os.symbols]
 Arch = "󰣇"
@@ -39,51 +35,70 @@ Debian = "󰣚"
 Manjaro = ""
 Ubuntu = "󰕈"
 
+[sudo]
+format = "[$symbol]($style)"
+symbol = "󰪋 "
+disabled = false
+
 [username]
+format = "[$user]($style) "
 disabled = false
 show_always = true
-style_user = "bg:red fg:black"
-style_root = "bg:red fg:black"
-format = '[ $user]($style)'
 
 [hostname]
+ssh_only = true
+ssh_symbol = "󰖟 "
+format = "[$ssh_symbol$hostname]($style) "
 disabled = false
-ssh_only = false
-style = "bg:red fg:black"
-format = '[ $user]($style)'
 
 [directory]
+truncation_length = 5
+truncate_to_repo = true
+format = "[$path]($style)[$read_only]($read_only_style) "
 disabled = false
-truncation_length = 3
-truncate_to_repo = false
-truncation_symbol = "…/"
-read_only = "󰌾 "
-style = "bg:yellow fg:black"
-read_only_style = "bg:yellow fg:black"
-format = "[ $path ]($style)[$read_only]($read_only_style)"
+read_only = ""
+truncation_symbol = "..."
+repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+home_symbol = "~"
+use_os_path_sep = true
 
 [directory.substitutions]
-"Documentos" = "󰈙 "
-"Descargas" = " "
-"Música" = "󰝚 "
-"Imágenes" = " "
+"Documentos" = "󰈙"
+"Descargas" = ""
+"Música" = "󰝚"
+"Imágenes" = ""
 "Vídeos" = ""
-"Dev" = "󰲋 "
+
+[container]
+disabled = false
+symbol = "󰡨"
+format = '[$symbol \[$name\]]($style) '
 
 [git_branch]
-disabled = false
-symbol = ""
 always_show_remote = true
-style = "bg:green fg:black"
-format = '[ $symbol $branch ]($style)'
+format = "[$symbol$branch(:$remote_branch)]($style) "
+symbol = " "
+truncation_symbol = "..."
+disabled = false
+
+[git_commit]
+commit_hash_length = 4
+format = '[\($hash$tag\)]($style) '
+tag_max_candidates = 0
+tag_symbol = "🏷 "
+disabled = false
 
 [git_state]
-disabled = false
-style = "bg:green fg:black"
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
+disabled = false
+
+[git_metrics]
+only_nonzero_diffs = true
+format = "([+$added]($added_style) )([-$deleted]($deleted_style) )"
+disabled = true
 
 [git_status]
-disabled = false
+format = '([\[$all_status$ahead_behind\]]($style) ) '
 conflicted = "=${count} "
 ahead = "⇡${count} "
 behind = "⇣${count} "
@@ -95,81 +110,76 @@ modified = "!${count} "
 staged = "+${count} "
 renamed = "»${count} "
 deleted = "✘${count} "
-style = "bg:green fg:black"
-format = '([$all_status$ahead_behind ]($style))'
+disabled = false
+
+[bun]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[golang]
+symbol = " "
+format = "[$symbol($version )]($style)"
 
 [lua]
 disabled = false
-symbol = "󰢱"
-style = "bg:blue fg:black"
-format = '[ $symbol( $version) ]($style)'
+symbol = "󰢱 "
+format = "[$symbol($version )]($style)"
 
 [nodejs]
-symbol = ""
-style = "bg:blue fg:black"
-format = '[ $symbol( $version) ]($style)'
+symbol = " "
+format = "[$symbol($version )]($style)"
 
 [python]
 disabled = false
-symbol = ""
-style = "bg:blue fg:black"
-format = '[ ${symbol} ${pyenv_prefix}( ${version} )(\($virtualenv\) )]($style)'
-
-[container]
-disabled = false
-symbol = ""
-style = "bg:cyan fg:black"
-format = '[ $symbol $name ]($style)'
+symbol = " "
+format = '[${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
 
 [battery]
+format = "[$symbol$percentage]($style) "
 disabled = false
-format = "[ $percentage ]($style)"
 
 [[battery.display]]
 threshold = 50
-style = "bg:purple fg:black"
 
 [[battery.display]]
 threshold = 25
-style = "bg:purple fg:red"
+style = "red bold"
 
 [time]
-disabled = false
+format = " [$time]($style) "
+use_12hr = true
 time_format = "%I:%M %p"
-style = "bg:bright-black fg:bright-white"
-format = '[  $time ]($style)'
+utc_time_offset = "local"
+disabled = false
 
 [cmd_duration]
+min_time = 5_000
+show_milliseconds = false
+format = "󱦟 [$duration]($style) "
 disabled = false
-min_time = 10_000
-show_notifications = false
-min_time_to_notify = 90_000
-style = "bright-white"
-format = "[  $duration]($style)"
+show_notifications = true
+min_time_to_notify = 900_000
 
 [line_break]
 disabled = false
 
 [status]
-disabled = false
-map_symbol = true
-style = "red"
 format = "[$symbol$status]($style) "
+disabled = false
 
 [shell]
 disabled = false
 bash_indicator = ""
-zsh_indicator = "󱆃"
+zsh_indicator = ""
 fish_indicator = ""
-style = "bright-white"
 format = "[$indicator]($style) "
 
 [character]
 disabled = false
-success_symbol = '[❯](green)'
-error_symbol = '[❯](red)'
-vimcmd_symbol = '[❮](green)'
-vimcmd_replace_one_symbol = '[❮](purple)'
-vimcmd_replace_symbol = '[❮](purple)'
-vimcmd_visual_symbol = '[❮](yellow)'
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+vimcmd_replace_one_symbol = "[❮](bold purple)"
+vimcmd_replace_symbol = "[❮](bold purple)"
+vimcmd_visual_symbol = "[❮](bold yellow)"
 format = "$symbol "
