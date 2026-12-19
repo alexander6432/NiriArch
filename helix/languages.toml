@@ -1,0 +1,19 @@
+[language-server.vuels]
+command = "vue-language-server"
+args = ["--stdio"]
+
+[language-server.vuels.config.typescript]
+tsdk = "/usr/lib/node_modules/typescript/lib"
+
+[language-server.vue-ts]
+command = "typescript-language-server"
+args = ["--stdio"]
+
+[language-server.vue-ts.config]
+plugins = [
+  { name = "@vue/typescript-plugin", location = "/usr/lib/node_modules/@vue/language-server/node_modules/@vue/typescript-plugin", languages = ["vue"] }
+]
+
+[[language]]
+name = "vue"
+language-servers = ["vuels", "vue-ts"]

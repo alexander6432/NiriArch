@@ -104,6 +104,8 @@ default_pinned = true
 # Named scratchpads can launch an application when toggled while empty.
 [[scratchpad]]
 name = "defecto"
+# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
+layout.mode = "scrolling"
 layout.struts = { left = 100, right = 100, top = 100, bottom = 100 }
 # spawn_when_empty = "spotify"
 # Hide the scratchpad when its last window closes, so the next toggle relaunches.
@@ -116,8 +118,6 @@ proportional_size = true
 # sticky = true
 # Applications launched while the scratchpad is shown join it. Turn this off to open them on the workspace under it.
 capture_launches = false
-# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
-layout.mode = "scrolling"
 
 # [[window_rule]]
 # match.app_id = "^spotify$"

@@ -18,7 +18,7 @@ auto-format = true
 idle-timeout = 250
 completion-timeout = 250
 preview-completion-insert = true
-completion-trigger-len = 1
+completion-trigger-len = 2
 completion-replace = true
 auto-info = true
 true-color = false
@@ -26,7 +26,7 @@ undercurl = false
 rulers = []
 bufferline = "multiple"
 color-modes = true
-text-width = 120
+text-width = 80
 workspace-lsp-roots = []
 default-line-ending = "native"
 insert-final-newline = true
@@ -65,8 +65,8 @@ separator = "│"
 mode.normal = "NORMAL"
 mode.insert = "INSERT"
 mode.select = "SELECT"
-diagnostics = ["hint", "info", "warning", "error"]
-workspace-diagnostics = ["warning", "error"]
+diagnostics = []
+workspace-diagnostics = ["hint", "info", "warning", "error"]
 
 [editor.lsp]
 enable = true
@@ -109,7 +109,7 @@ max-depth = 4
 [editor.auto-save]
 focus-lost = false
 after-delay.enable = false
-after-delay.timeout = 3000
+after-delay.timeout = 10000
 
 [editor.search]
 smart-case = true
@@ -124,22 +124,22 @@ newline = "none"
 
 [editor.whitespace.characters]
 space = "·"
-tab = ""
 nbsp = "⍽"
 nnbsp = "␣"
-newline = ""
-tabpad = "·"
+tab = "→"
+newline = "⏎"
+tabpad = "·" # Tabs will look like "→···" (depending on tab width)
 
 [editor.indent-guides]
 render = true
-character = "│" # Some characters that work well: "▏", "┆", "┊", "⸽"
+character ="│" # Some characters that work well: "▏", "┆", "┊", "⸽"
 skip-levels = 0
 
 [editor.gutters]
 layout = ["diagnostics", "spacer", "line-numbers", "spacer", "diff"]
 
 [editor.gutters.line-numbers]
-min-width = 1
+min-width = 2
 
 [editor.soft-wrap]
 enable = true
@@ -153,8 +153,8 @@ enable = true
 supersede-menu = false
 
 [editor.inline-diagnostics]
-cursor-line = "error"
-other-lines = "warning"
+cursor-line = "warning"
+other-lines = "error"
 prefix-len = 1
 max-wrap = 20
 max-diagnostics = 10
