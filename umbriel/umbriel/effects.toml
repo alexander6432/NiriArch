@@ -26,7 +26,7 @@ files = [
 ]
 
 [effects]
-border = "christmas.fairy-lights"
+# border = "christmas.fairy-lights"
 # cursor = "cursor.starlight"
 
 [animation.windows_in]
