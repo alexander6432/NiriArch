@@ -57,7 +57,7 @@ truncate_to_repo = true
 format = "[$path]($style)[$read_only]($read_only_style) "
 disabled = false
 read_only = ""
-truncation_symbol = "..."
+truncation_symbol = ".../"
 repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 home_symbol = "~"
 use_os_path_sep = true
@@ -78,7 +78,7 @@ format = '[$symbol \[$name\]]($style) '
 always_show_remote = true
 format = "[$symbol$branch(:$remote_branch)]($style) "
 symbol = " "
-truncation_symbol = "..."
+truncation_symbol = ".../"
 disabled = false
 
 [git_commit]
