@@ -1,9 +1,4 @@
 [[plugin.deps]]
-use = "yazi-rs/plugins:mount"
-rev = "190f2db"
-hash = "f0dcc0ea71d5c59ce0d527f4b8a3937b"
-
-[[plugin.deps]]
 use = "yazi-rs/plugins:git"
 rev = "190f2db"
 hash = "347cc6b190eb0c2fd60513cc7ae37412"
